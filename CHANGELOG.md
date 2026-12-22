@@ -3,6 +3,20 @@
 Formato de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones según
 [SemVer](https://semver.org/lang/es/).
 
+## [2.11.0] — 2026-12-21
+
+Soporte nativo para **Drime Cloud** y compatibilidad completa de **Rclone Crypt** con Drime y opciones avanzadas de cifrado de nombres y datos (`obfuscate`, `off`, codificación de nombres, sufijo y contenido sin cifrar).
+
+### Añadido
+
+- **Soporte nativo de Drime Cloud.** Nuevo tipo de almacenamiento que se conecta mediante tu token personal de API (`Settings → Developer` en Drime Cloud) y permite configurar opcionalmente un `Workspace ID` para espacios compartidos. Permite navegar carpetas paginadas, ver miniaturas cuando el servidor las expone, leer cómics y vídeos por rangos, crear carpetas, subir archivos (subida directa hasta 5 MiB y multiparte para archivos grandes), renombrar, mover y borrar enviando a la papelera de Drime.
+- **Rclone Crypt compatible con Drime Cloud.** Puedes vincular una cuenta de Drime ya registrada o elegir `drime` en la configuración manual de Rclone Crypt, con el conector oficial de Drime compilado dentro de la app (`arm64-v8a` y `x86_64`).
+- **Opciones avanzadas de cifrado en Rclone Crypt.** Nueva sección desplegable en el formulario de cuentas cifradas (que se abre automáticamente si usas un ajuste distinto al estándar) para elegir el cifrado de nombres (**Estándar**, **Ofuscar** —ideal para servicios con límite de longitud como Drime— o **Desactivado**), activar o desactivar el cifrado de nombres de carpeta, escoger la codificación (`base32`, `base64` o `base32768`), definir el sufijo (`.bin` o `none`) y decidir si se cifra o no el contenido de los archivos.
+
+### Cambiado
+
+- **Almacenamiento cifrado de ajustes avanzados sin migración de base de datos.** Las opciones avanzadas de Rclone Crypt y el token de Drime se guardan en el almacén cifrado del dispositivo manteniendo total compatibilidad con cuentas anteriores.
+
 ## [2.10.1] — 2026-10-14
 
 Corrección del estado bloqueado de almacenamientos Rclone Crypt vinculados a servidores remotos (pCloud, WebDAV, etc.).
